@@ -179,7 +179,7 @@ public class ProductTest extends BaseClass {
 			 	.log().all();
 		}
 		////Delete Product
-		//@Test
+		@Test
 		public void deleteProduct () throws Exception
 		{
 			configReader = new ConfigReader();
@@ -196,7 +196,24 @@ public class ProductTest extends BaseClass {
 			    // .log().all();
 			     System.out.println("After deletion Produt Id : ======>>>>"+productId);
 		}
-		
+	////Delete gitProduct
+			@Test
+			public void deleteProductgit () throws Exception
+			{
+				configReader = new ConfigReader();
+				int productId = configReader.getInProperty("productId");
+				
+				given()
+				   .pathParam("id", productId)
+				   
+				  .when()
+				    .delete(Routes.PRODUCT_DELETE)
+				    
+				  .then()
+				     .statusCode(200);
+				    // .log().all();
+				     System.out.println("After deletion Produt Id : ======>>>>"+productId);
+			}
 		
 		
 		
